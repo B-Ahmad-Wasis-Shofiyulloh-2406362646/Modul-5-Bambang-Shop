@@ -58,12 +58,12 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [x] Commit: `Implement delete function in Subscriber repository.`
     -   [x] Write answers of your learning module's "Reflection Publisher-1" questions in this README.
 -   **STAGE 2: Implement services and controllers**
-    -   [ ] Commit: `Create Notification service struct skeleton.`
-    -   [ ] Commit: `Implement subscribe function in Notification service.`
-    -   [ ] Commit: `Implement subscribe function in Notification controller.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification service.`
-    -   [ ] Commit: `Implement unsubscribe function in Notification controller.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
+    -   [x] Commit: `Create Notification service struct skeleton.`
+    -   [x] Commit: `Implement subscribe function in Notification service.`
+    -   [x] Commit: `Implement subscribe function in Notification controller.`
+    -   [x] Commit: `Implement unsubscribe function in Notification service.`
+    -   [x] Commit: `Implement unsubscribe function in Notification controller.`
+    -   [x] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
 -   **STAGE 3: Implement notification mechanism**
     -   [ ] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
     -   [ ] Commit: `Implement notify function in Notification service to notify each Subscriber.`
@@ -85,5 +85,11 @@ DashMap lebih diharapkan dibanding Vec untuk BambangShop. Penggunaan DashMap den
 Dashmap masih dibutuhkan karena meskipun lazy_static mengimplementasikan pattern singleton untuk memastikan hanya ada satu instansi subscriber di aplikasi, Dashmap memberikan akses konkuren yang thread-safe kepada instansi tunggal tersebut.
 
 #### Reflection Publisher-2
+
+Pemisahan antara Model, Service, dan Repository diperlukan agar setiap komponen memiliki tanggung jawab yang jelas. Model fokus pada representasi data dan aturan domain inti, Service menangani alur business logic, sedangkan Repository menangani akses data. Dengan pemisahan ini, kode menjadi lebih mudah dites dan dikembangkan karena perubahan aturan bisnis tidak langsung mencampur detail database, dan sebaliknya.
+
+Jika hanya menggunakan Model, maka setiap model seperti Program, Subscriber, dan Notification cenderung saling memuat terlalu banyak logika dan ketergantungan. Akibatnya, coupling meningkat, potensi circular dependency membesar, dan masing-masing model bisa berubah menjadi "god object" yang sulit dipahami. Dampaknya adalah kompleksitas per model naik, pengujian jadi lebih sulit, serta perubahan kecil pada fitur notifikasi berisiko memengaruhi banyak bagian kode sekaligus.
+
+Postman sangat membantu dalam pengujian API karena memungkinkan pengiriman request, validasi respons, dan pengecekan error handling tanpa perlu frontend terlebih dahulu. Dalam pengerjaan saat ini, Postman berguna untuk menguji endpoint subscribe/unsubscribe secara cepat dan berulang setelah perubahan kode.
 
 #### Reflection Publisher-3
