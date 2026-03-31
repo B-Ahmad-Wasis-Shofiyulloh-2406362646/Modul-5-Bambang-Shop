@@ -65,11 +65,11 @@ You can install Postman via this website: https://www.postman.com/downloads/
     -   [x] Commit: `Implement unsubscribe function in Notification controller.`
     -   [x] Write answers of your learning module's "Reflection Publisher-2" questions in this README.
 -   **STAGE 3: Implement notification mechanism**
-    -   [ ] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
-    -   [ ] Commit: `Implement notify function in Notification service to notify each Subscriber.`
-    -   [ ] Commit: `Implement publish function in Program service and Program controller.`
-    -   [ ] Commit: `Edit Product service methods to call notify after create/delete.`
-    -   [ ] Write answers of your learning module's "Reflection Publisher-3" questions in this README.
+    -   [x] Commit: `Implement update method in Subscriber model to send notification HTTP requests.`
+    -   [x] Commit: `Implement notify function in Notification service to notify each Subscriber.`
+    -   [x] Commit: `Implement publish function in Program service and Program controller.`
+    -   [x] Commit: `Edit Product service methods to call notify after create/delete.`
+    -   [x] Write answers of your learning module's "Reflection Publisher-3" questions in this README.
 
 ## Your Reflections
 This is the place for you to write reflections:
@@ -93,3 +93,10 @@ Jika hanya menggunakan Model, maka setiap model seperti Program, Subscriber, dan
 Postman sangat membantu dalam pengujian API karena memungkinkan pengiriman request, validasi respons, dan pengecekan error handling tanpa perlu frontend terlebih dahulu. Dalam pengerjaan saat ini, Postman berguna untuk menguji endpoint subscribe/unsubscribe secara cepat dan berulang setelah perubahan kode.
 
 #### Reflection Publisher-3
+
+Dalam kasus BambangShop ini, Observer Pattern yang digunakan adalah Push model. BambangShop secara aktif mengirimkan data notifikasi kepada setiap subscriber setelah terjadi event seperti pembuatan atau penghapusan produk. Subscriber tidak perlu melakukan request untuk mendapatkan informasi, mereka menerima push langsung dari publisher.
+
+Jika kita beralih ke Pull model, keuntungannya terletak pada fleksibilitas karena setiap subscriber dapat menentukan data apa yang mereka butuhkan dan mengambil hanya yang relevan, mengurangi payload yang tidak perlu. Namun, Pull model akan meningkatkan kompleksitas dan latency karena setiap subscriber harus melakukan request tambahan setelah menerima event trigger. Dalam konteks tutorial ini, Pull model akan menambah kompleksitas kode, meningkatkan coupling ke penyimpanan data yang shared, dan menimbulkan risiko inkonsistensi data jika terjadi perubahan antara saat event terjadi dan saat subscriber fetch data.
+
+Jika kita tidak menggunakan multi-threading dalam proses notifikasi, flow notifikasi akan menjadi sinkron dan blocking. Artinya, request handling di publisher harus menunggu sampai semua subscriber selesai diproses sebelum merespons, yang menyebabkan lamanya response time dan aplikasi terasa lebih lambat seiring bertambahnya jumlah subscriber. Seorang subscriber yang lambat dapat menunda subscriber lainnya, mengurangi throughput sistem, dan di bawah beban tinggi sistem menjadi kurang responsif dan kurang scalable meskipun implementasinya lebih sederhana.
+
